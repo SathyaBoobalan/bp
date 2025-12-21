@@ -1,128 +1,129 @@
-// --- MOBILE MENU TOGGLE ---
-function toggleMenu() {
-    document.querySelector('.nav-links').classList.toggle('active');
-}
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // =========================================
+    // 1. MOBILE MENU LOGIC
+    // =========================================
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
 
-// Close menu when a link is clicked
-document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-        document.querySelector('.nav-links').classList.remove('active');
-    });
-});
+    if (hamburger && navLinks) {
+        // Toggle menu on hamburger click
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
 
-// --- SMOOTH SCROLL REVEAL (Animation) ---
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('show');
-        }
-    });
-});
-
-// --- PC BUILDER LOGIC ---
-
-// Get Inputs
-const ramInput = document.getElementById('ram-range');
-const ssdInput = document.getElementById('ssd-range');
-const hddInput = document.getElementById('hdd-range');
-
-// Get Display Values (next to sliders)
-const ramVal = document.getElementById('ram-val');
-const ssdVal = document.getElementById('ssd-val');
-const hddVal = document.getElementById('hdd-val');
-
-// Get Output Values (in the preview box)
-const outRam = document.getElementById('out-ram');
-const outSsd = document.getElementById('out-ssd');
-const outHdd = document.getElementById('out-hdd');
-const iconElement = document.querySelector('.glow-icon');
-
-function formatStorage(value) {
-    if (value >= 1000) {
-        return (value / 1000) + " TB";
+        // Close menu when any link inside it is clicked (for single-page navigation)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
     }
-    return value + " GB";
-}
 
-function updateBuilder() {
-    if (!ramInput) return; // Safety check if elements don't exist
-
-    // RAM Logic
-    let rVal = ramInput.value;
-    ramVal.innerText = rVal + " GB";
-    outRam.innerText = rVal + " GB DDR4/DDR5";
-
-    // SSD Logic
-    let sVal = ssdInput.value;
-    let sText = formatStorage(sVal);
-    ssdVal.innerText = sText;
-    outSsd.innerText = sText + " NVMe Gen4";
-
-    // HDD Logic
-    let hVal = hddInput.value;
-    let hText = hVal == 0 ? "None" : formatStorage(hVal);
-    hddVal.innerText = hText;
-    outHdd.innerText = hVal == 0 ? "Not Selected" : hText + " SATA";
-
-    // Dynamic Glow Effect based on Power
-    if(rVal >= 32 || sVal >= 2000) {
-        if(iconElement) {
-            iconElement.style.color = "#00f2ff"; // Cyan for high end
-            iconElement.style.textShadow = "0 0 30px #00f2ff";
-        }
-    } else {
-        if(iconElement) {
-            iconElement.style.color = "#333";
-            iconElement.style.textShadow = "none";
-        }
-    }
-}
-
-// Listen for slider moves (only if elements exist)
-if(ramInput) {
-    ramInput.addEventListener('input', updateBuilder);
-    ssdInput.addEventListener('input', updateBuilder);
-    hddInput.addEventListener('input', updateBuilder);
-}
-
-// Mobile Menu Event Listeners (Duplicate protection check)
-const hamburger = document.querySelector('.hamburger');
-const navLinks = document.querySelector('.nav-links');
-
-if(hamburger && navLinks) {
-    hamburger.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-    });
-
-    // Close menu when a link is clicked
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
+    // =========================================
+    // 2. SMOOTH SCROLL REVEAL (Animation)
+    // =========================================
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+            }
         });
     });
-}
 
-// --- WHATSAPP FORM SUBMISSION LOGIC ---
-const contactForm = document.getElementById('whatsappForm');
+    // Observe all sections for fade-in effect
+    document.querySelectorAll('section').forEach((el) => observer.observe(el));
 
-if(contactForm) {
-    contactForm.addEventListener('submit', function(e) {
-        e.preventDefault(); // Prevents the page from reloading
 
-        // 1. Get values from the input fields
-        const name = document.getElementById('c-name').value;
-        const email = document.getElementById('c-email').value;
-        const message = document.getElementById('c-msg').value;
+    // =========================================
+    // 3. PC BUILDER LOGIC (Safe Check)
+    // =========================================
+    const ramInput = document.getElementById('ram-range');
+    const ssdInput = document.getElementById('ssd-range');
+    const hddInput = document.getElementById('hdd-range');
+    
+    // Only run this logic if the PC Builder elements actually exist on the page
+    if (ramInput && ssdInput && hddInput) {
+        
+        const ramVal = document.getElementById('ram-val');
+        const ssdVal = document.getElementById('ssd-val');
+        const hddVal = document.getElementById('hdd-val');
+        
+        const outRam = document.getElementById('out-ram');
+        const outSsd = document.getElementById('out-ssd');
+        const outHdd = document.getElementById('out-hdd');
+        const iconElement = document.querySelector('.glow-icon');
 
-        // 2. Format the message for WhatsApp
-        const formattedText = `*New Inquiry from Website* %0A%0A` + 
-                              `*Name:* ${name} %0A` + 
-                              `*Email:* ${email} %0A` + 
-                              `*Issue:* ${message}`;
+        function formatStorage(value) {
+            if (value >= 1000) {
+                return (value / 1000) + " TB";
+            }
+            return value + " GB";
+        }
 
-        // 3. Open WhatsApp with your number (918870850291)
-        const whatsappURL = `https://wa.me/918870850291?text=${formattedText}`;
+        function updateBuilder() {
+            // RAM Logic
+            let rVal = ramInput.value;
+            if(ramVal) ramVal.innerText = rVal + " GB";
+            if(outRam) outRam.innerText = rVal + " GB DDR4/DDR5";
 
-        window.open(whatsappURL, '_blank');
-    });
-}
+            // SSD Logic
+            let sVal = ssdInput.value;
+            let sText = formatStorage(sVal);
+            if(ssdVal) ssdVal.innerText = sText;
+            if(outSsd) outSsd.innerText = sText + " NVMe Gen4";
+
+            // HDD Logic
+            let hVal = hddInput.value;
+            let hText = hVal == 0 ? "None" : formatStorage(hVal);
+            if(hddVal) hddVal.innerText = hText;
+            if(outHdd) outHdd.innerText = hVal == 0 ? "Not Selected" : hText + " SATA";
+
+            // Dynamic Glow Effect
+            if (iconElement) {
+                if (rVal >= 32 || sVal >= 2000) {
+                    iconElement.style.color = "#00f2ff"; // Neon Cyan
+                    iconElement.style.textShadow = "0 0 30px #00f2ff";
+                } else {
+                    iconElement.style.color = "#333";
+                    iconElement.style.textShadow = "none";
+                }
+            }
+        }
+
+        // Attach listeners
+        ramInput.addEventListener('input', updateBuilder);
+        ssdInput.addEventListener('input', updateBuilder);
+        hddInput.addEventListener('input', updateBuilder);
+        
+        // Run once on load to set initial values
+        updateBuilder();
+    }
+
+
+    // =========================================
+    // 4. WHATSAPP FORM SUBMISSION
+    // =========================================
+    const contactForm = document.getElementById('whatsappForm');
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Stop standard form submission
+
+            const name = document.getElementById('c-name').value;
+            const email = document.getElementById('c-email').value;
+            const message = document.getElementById('c-msg').value;
+
+            // Format message for WhatsApp (using %0A for line breaks)
+            const formattedText = `*New Inquiry from Website* %0A%0A` + 
+                                  `*Name:* ${name} %0A` + 
+                                  `*Email:* ${email} %0A` + 
+                                  `*Issue:* ${message}`;
+
+            // Open WhatsApp
+            const whatsappURL = `https://wa.me/918870850291?text=${formattedText}`;
+            window.open(whatsappURL, '_blank');
+        });
+    }
+
+});
