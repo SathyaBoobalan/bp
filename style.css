@@ -203,13 +203,13 @@ h1, h2, h3, h4 { font-family: var(--font-head); text-transform: uppercase; lette
 
 /* --- CONTACT SECTION --- */
 .contact-box { display: flex; flex-wrap: wrap; background: var(--bg-card); border-radius: 20px; overflow: hidden; border: 1px solid #222; }
-.contact-info { flex: 1; padding: 40px; background: linear-gradient(135deg, rgba(0,242,255,0.05), rgba(188,19,254,0.05)); }
-.contact-form { flex: 1.5; padding: 40px; border-left: 1px solid #222; }
+.contact-info { flex: 1; min-width: 300px; padding: 40px; background: linear-gradient(135deg, rgba(0,242,255,0.05), rgba(188,19,254,0.05)); }
+.contact-form { flex: 1.4; min-width: 300px; padding: 40px; border-left: 1px solid #222; }
 
-.info-item { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
-.info-item i { font-size: 1.2rem; color: var(--primary); width: 30px; }
-.info-item h4 { font-size: 0.8rem; color: var(--text-gray); margin-bottom: 2px; }
-.info-item p { font-size: 1rem; word-break: break-all; }
+.info-item { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 25px; }
+.info-item i { font-size: 1.2rem; color: var(--primary); width: 24px; flex-shrink: 0; margin-top: 4px; text-align: center; }
+.info-item h4 { font-size: 0.8rem; color: var(--text-gray); margin-bottom: 4px; }
+.info-item p { font-size: 0.95rem; line-height: 1.5; word-break: normal; overflow-wrap: anywhere; }
 
 .contact-form input, 
 .contact-form select,
